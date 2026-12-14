@@ -124,6 +124,9 @@ footer{padding-top:40px;color:var(--muted);font-size:15px}
 main{counter-reset:portfolio-section}
 section{counter-increment:portfolio-section;position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(155px,.34fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);margin:clamp(28px,5vw,64px) 0;padding:clamp(28px,5vw,58px);border:1px solid var(--line);border-top:5px solid var(--accent);background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%),var(--card);box-shadow:0 18px 46px rgba(58,15,52,.08)}
 section>h2{position:relative;z-index:1;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:clamp(27px,4vw,48px);line-height:.98;letter-spacing:-.045em;text-transform:uppercase;font-weight:800;color:var(--head)}
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.skill-group h3{font-size:18px;margin:0 0 12px}
+.skill-group .tags{align-items:flex-start}
 .institution{white-space:normal}
 .nst-mark{display:inline-block;width:1.55em;height:1.55em;object-fit:contain;vertical-align:middle;margin-left:.3em;padding:2px;background:#fff;border:1px solid var(--line);border-radius:4px}
 section>h2::before{content:"0" counter(portfolio-section) " / 07";font:500 11px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.2em;color:var(--muted)}
@@ -301,7 +304,7 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <div>
 <p class="lead">I combine cinematography and post-production with my studies in computer science and AI.</p>
 <p>I&rsquo;m Varshith Reddy Bobba, a first-year Computer Science &amp; AI student at <span class="institution">Newton School of Technology at Rishihood University <img class="nst-mark" src="nst-logo-mark.png" alt="Newton School of Technology logo" width="32" height="42"></span> and a video editor and cinematographer from Hyderabad. I&rsquo;m building technical foundations alongside making films for campus events.</p>
-<p>I&rsquo;m looking for an internship where I can both shoot and cut, and take a video from first frame to final export.</p>
+<p>I&rsquo;m interested in internships and collaborative projects where I can contribute to filming, editing, and delivering video work from planning through final export.</p>
 </div>
 </div>
 </section>
@@ -313,12 +316,12 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <div class="item">
 <h3>Marketing Head, Visual Vortex Hackathon</h3>
 <div class="when">GDG Group</div>
-<p>Leading marketing for Visual Vortex, a hackathon conducted by GDG Group.</p>
+<p>Leading the marketing effort for Visual Vortex, a hackathon organized by GDG Group.</p>
 </div>
 <div class="item">
 <h3>DAMRU, college cultural event</h3>
 <div class="when">Rishihood University · Marketing</div>
-<p>Worked on marketing for DAMRU, my college&rsquo;s cultural event.</p>
+<p>Contributed to marketing for DAMRU, my college&rsquo;s cultural event.</p>
 </div>
 <div class="item">
 <h3>Camera Team Lead, Asthitva</h3>
@@ -328,17 +331,17 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <div class="item">
 <h3>Marketing Head, SIH Hackathon</h3>
 <div class="when">Arthakram, Business Management Club</div>
-<p>Led marketing for the SIH Hackathon hosted at Rishihood University, and will also oversee marketing for a couple of campus clubs.</p>
+<p>Led marketing for the SIH Hackathon hosted at Rishihood University.</p>
 </div>
 <div class="item">
 <h3>Content Head, InkSpire</h3>
 <div class="when">Literary Club</div>
-<p>Worked as Content Head for InkSpire, the literary club.</p>
+<p>Served as Content Head for InkSpire, the Literary Club.</p>
 </div>
 <div class="item">
 <h3>Member, Google Developer Group</h3>
 <div class="when">GDG Rishihood · Rishihood University</div>
-<p>Member of the Google Developer Group community at Rishihood University.</p>
+<p>Member of the Google Developer Group at Rishihood University.</p>
 </div>
 
 </div>
@@ -350,12 +353,12 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <div class="item">
 <h3>B.Tech, Computer Science &amp; Artificial Intelligence</h3>
 <div class="when"><span class="institution">Newton School of Technology at Rishihood University <img class="nst-mark" src="nst-logo-mark.png" alt="Newton School of Technology logo" width="32" height="42"></span> · First year</div>
-<p>Studying computer science and artificial intelligence while building a portfolio that brings academic learning and creative work together.</p>
+<p>Studying computer science and artificial intelligence, with a focus on programming, AI concepts, and research literacy.</p>
 </div>
 <div class="item">
 <h3>Current technical learning</h3>
 <div class="when">In progress</div>
-<p>Building foundations in Python, command-line workflows, and Git and GitHub while studying core computer science and AI concepts and reading research papers.</p>
+<p>Practicing Python programming, command-line workflows, and version control with Git and GitHub while studying core computer science and AI concepts and reading research papers.</p>
 </div>
 <div class="item">
 <h3>Hackathons &amp; startup project</h3>
@@ -397,17 +400,32 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <section id="skills">
 <h2>Skills</h2>
 <svg class="orbit-stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="orbitpath3" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle class="orbit-core" cx="60" cy="60" r="24"/><text><textPath href="#orbitpath3">MAKE · MOVE · TELL STORIES · </textPath></text><path class="orbit-star" d="M60 43l4.5 12.5L77 60l-12.5 4.5L60 77l-4.5-12.5L43 60l12.5-4.5z"/></svg>
-<div>
+<div class="skill-groups">
+<div class="skill-group">
+<h3>Technical foundations</h3>
 <ul class="tags">
-<li>Cinematic videography</li>
+<li>Python · Foundations</li>
+<li>Command-line tools · Foundations</li>
+<li>Git &amp; GitHub · Foundations</li>
+</ul>
+</div>
+<div class="skill-group">
+<h3>Creative practice</h3>
+<ul class="tags">
+<li>Cinematography</li>
 <li>Video editing</li>
 <li>CapCut</li>
-<li>Reflective writing</li>
+</ul>
+</div>
+<div class="skill-group">
+<h3>Communication &amp; leadership</h3>
+<ul class="tags">
 <li>Public speaking</li>
 <li>Community leadership</li>
+<li>Reflective writing</li>
 <li>Adaptability</li>
-<li>Python</li>
 </ul>
+</div>
 </div>
 </section>
 
@@ -415,7 +433,7 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 <h2>Contact</h2>
 <svg class="orbit-stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="orbitpath4" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle class="orbit-core" cx="60" cy="60" r="24"/><text><textPath href="#orbitpath4">MAKE · MOVE · TELL STORIES · </textPath></text><path class="orbit-star" d="M60 43l4.5 12.5L77 60l-12.5 4.5L60 77l-4.5-12.5L43 60l12.5-4.5z"/></svg>
 <div>
-<p>Open to internships and full-time roles. The fastest way to reach me is email.</p>
+<p>Open to internships and collaborative project opportunities. Email is the best way to reach me.</p>
 <div class="links"><a class="btn primary" href="mailto:varshithreddybobba815@gmail.com">varshithreddybobba815@gmail.com</a><a class="btn" href="https://www.instagram.com/varshithh.rdyy/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn" href="https://www.linkedin.com/in/varshith-reddy-bobba-874b53411" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
 </div>
 </section>
