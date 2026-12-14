@@ -262,6 +262,10 @@ h1 .mb{text-shadow:-.055em 0 .06em currentColor,.055em 0 .035em color-mix(in srg
 #about .me{animation:portrait-drift 7.5s ease-in-out infinite}
 @keyframes portrait-drift{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(prefers-reduced-motion:reduce){.rv{scale:1;filter:none}.rv.rv{transition:none!important}#about .me{animation:none!important}}
+
+/* Keep the long cinematography heading above its video grid. */
+#cinematography{grid-template-columns:minmax(0,1fr)}
+#cinematography>div{min-width:0}
 </style>
 </head>
 <body>
