@@ -870,8 +870,19 @@ footer {
 }
 
 /* Minimal scroll reveal */
-.rv { opacity: 0; translate: 0 16px; }
-.rv.in { opacity: 1; translate: 0 0; transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1); }
+.rv {
+  opacity: 0;
+  filter: blur(10px);
+  scale: .965;
+  clip-path: inset(0 0 8% 0 round 8px);
+}
+.rv.in {
+  opacity: 1;
+  filter: blur(0);
+  scale: 1;
+  clip-path: inset(0 0 0 0 round 0px);
+  transition: opacity .8s ease, filter .8s ease, scale .8s cubic-bezier(.2,.8,.2,1), clip-path .9s cubic-bezier(.2,.8,.2,1);
+}
 
 @media (max-width: 840px) {
   section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -949,6 +960,17 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: var(
 .hero-top-meta { margin-bottom: clamp(26px, 4vw, 42px); }
 .eyebrow { color: #86C3E3; text-shadow: none; }
 .hero h1 { text-shadow: none; }
+@keyframes focus-arrive {
+  from { opacity: 0; filter: blur(9px); scale: .96; }
+  to { opacity: 1; filter: blur(0); scale: 1; }
+}
+.hero-top-meta { animation: focus-arrive .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 span { opacity: 0; animation: focus-arrive 1s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 span:nth-child(1) { animation-delay: .08s; }
+.hero h1 span:nth-child(2) { animation-delay: .2s; }
+.hero h1 span:nth-child(3) { animation-delay: .32s; }
+.hero-row { opacity: 0; animation: focus-arrive .9s .48s cubic-bezier(.2,.8,.2,1) both; }
+.motion-strip { animation: focus-arrive .9s .68s cubic-bezier(.2,.8,.2,1) both; }
 .l2 { color: #B1BFD2; }
 .l3 { color: #DDEAF5; text-shadow: none; }
 .hero p.sub { color: #A7B3C4; }
@@ -996,8 +1018,8 @@ section > h2::after { content: none; }
 .about { grid-template-columns: 165px minmax(0, 1fr); gap: 20px 28px; }
 .about p { color: var(--muted); }
 .about p.lead { color: var(--ink); }
-.me { border-color: var(--line); box-shadow: none; }
-.me:hover { box-shadow: none; }
+.me { border-color: var(--line); box-shadow: none; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.me:hover { box-shadow: none; transform: perspective(720px) rotateY(3deg) rotateX(-2deg) translateY(-4px); }
 .filter-tab:hover, .filter-tab.active { color: #9AD3EB; }
 .filter-tab.active::after { background: #68AED8; box-shadow: none; }
 .exp-list .item:hover { background: rgba(38, 83, 137, .08); }
@@ -1014,7 +1036,12 @@ section > h2::after { content: none; }
   box-shadow: none;
   transition: border-color .2s ease, transform .2s ease;
 }
-.vid:hover { border-color: rgba(97, 190, 216, .55); transform: translateY(-2px); box-shadow: none; }
+.vid { transform-style: preserve-3d; }
+.vid:hover {
+  border-color: rgba(97, 190, 216, .55);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
+  box-shadow: none;
+}
 .vid.featured-reel { border-color: var(--line); }
 .vid video, .vid iframe, .vid .still { border-radius: 4px; }
 .still span { background: rgba(24, 57, 95, .94); color: #E7F2FC; box-shadow: none; }
@@ -1024,6 +1051,7 @@ section > h2::after { content: none; }
 .theater-btn:hover { color: #A8D9ED; border-color: var(--accent); }
 .tags li { border-color: var(--line); background: rgba(13, 20, 30, .88); }
 .tags li:hover, .tags li.selected-skill { border-color: rgba(97, 190, 216, .52); background: #14263A; color: var(--ink); box-shadow: none; }
+.tags li:hover { transform: translateY(-3px) rotate(-1deg); }
 .skill-readout { border-top-color: var(--line); }
 #contact {
   border-color: var(--line);
@@ -1351,6 +1379,23 @@ footer { border-top: 0; padding-top: 24px; }
       }, 560);
     }, { passive: true });
   }
+  /* Gentle pointer tilt gives each work preview a little depth. */
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.vid').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width;
+        var y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--tilt-x', ((.5 - y) * 4).toFixed(2) + 'deg');
+        card.style.setProperty('--tilt-y', ((x - .5) * 5).toFixed(2) + 'deg');
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      });
+    });
+  }
+
   /* Marquee toggle */
   var mStrip = document.querySelector('.motion-strip');
   var mBtn = document.querySelector('.motion-toggle');
