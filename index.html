@@ -939,24 +939,6 @@ footer {
 .palette-item:hover { background: var(--pill); }
 .palette-item kbd { font: 400 11px/1 "JetBrains Mono", monospace; color: var(--muted); }
 
-.toast {
-  position: fixed;
-  top: 72px;
-  right: 20px;
-  z-index: 120;
-  padding: 9px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font: 500 12px/1.2 "JetBrains Mono", monospace;
-  opacity: 0;
-  transform: translateY(-8px);
-  pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
-}
-
-.toast.show { opacity: 1; transform: translateY(0); }
 
 /* Minimal scroll reveal */
 .rv { opacity: 0; translate: 0 16px; }
@@ -997,7 +979,6 @@ footer {
 <body>
 <div class="grid-backdrop" aria-hidden="true"></div>
 <div class="bar" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <main>
 <nav class="top" aria-label="Primary navigation">
@@ -1227,9 +1208,9 @@ footer {
     <p>Open to internships and collaborative project opportunities. Email is the best way to reach me.</p>
     <div class="links">
       <a class="btn-solid" href="mailto:varshithreddybobba815@gmail.com">varshithreddybobba815@gmail.com</a>
-      <button class="btn-outline" id="copy-email" type="button">Copy email</button>
       <a class="btn-outline" href="https://www.instagram.com/varshithh.rdyy/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a class="btn-outline" href="https://www.linkedin.com/in/varshith-reddy-bobba-874b53411" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn-outline" href="https://github.com/varshithh-rdyy" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </section>
@@ -1267,17 +1248,6 @@ footer {
 (function () {
   var root = document.documentElement;
   var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
-  }
-
   /* Theme toggle (Minimal Light / Dark) */
   var themeBtn = document.getElementById('theme-toggle');
   function setTheme(next) {
@@ -1517,17 +1487,6 @@ footer {
   if (tClose) tClose.addEventListener('click', closeTheater);
   if (tModal) tModal.addEventListener('click', function (e) { if (e.target === tModal) closeTheater(); });
 
-  /* Copy Email */
-  var copyBtn = document.getElementById('copy-email');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var email = 'varshithreddybobba815@gmail.com';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () { showToast('Copied ' + email); }, function () { showToast(email); });
-      } else { showToast(email); }
-    });
-  }
-
   /* Quick Jump Command Palette (Cmd/Ctrl+K) */
   var cModal = document.getElementById('cmd-modal');
   var cSearch = document.getElementById('cmd-search');
@@ -1542,7 +1501,6 @@ footer {
     { label: 'Cinematography', hint: '#cinematography', run: function () { location.hash = '#cinematography'; } },
     { label: 'Skills', hint: '#skills', run: function () { location.hash = '#skills'; } },
     { label: 'Contact', hint: '#contact', run: function () { location.hash = '#contact'; } },
-    { label: 'Copy Email', hint: 'Clipboard', run: function () { if (copyBtn) copyBtn.click(); } }
   ];
 
   function renderCmds(q) {
