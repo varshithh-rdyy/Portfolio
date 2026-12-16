@@ -213,27 +213,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--muted);
 }
 
-.timecode {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 400 12px/1 "JetBrains Mono", monospace;
-  color: var(--muted);
-}
-
-.rec-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-  animation: pulse-quiet 2s ease-in-out infinite;
-}
-
-@keyframes pulse-quiet {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .25; }
-}
-
 .hero h1 {
   font-weight: 800;
   font-size: clamp(46px, 10.5vw, 118px);
@@ -986,7 +965,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline-color: var(
 @keyframes soft-blue-drift { to { transform: translate(-1.5%, 1.5%) scale(1.04); } }
 .hero-top-meta { margin-bottom: clamp(26px, 4vw, 42px); }
 .eyebrow { color: #86C3E3; text-shadow: none; }
-.rec-dot { background: #78C8E8; box-shadow: 0 0 8px rgba(97, 190, 216, .42); }
 .hero h1 { text-shadow: none; }
 .l2 { color: #B1BFD2; }
 .l3 { color: #DDEAF5; text-shadow: none; }
@@ -1134,7 +1112,6 @@ footer { border-top: 0; padding-top: 24px; }
 <header class="hero">
   <div class="hero-top-meta">
     <div class="eyebrow">Computer Science &amp; AI student</div>
-    <div class="timecode" aria-hidden="true"><span class="rec-dot"></span><span id="live-tc">00:00:00:00 &middot; HYD &rarr; DEL</span></div>
   </div>
 
   <h1>
@@ -1391,20 +1368,6 @@ footer { border-top: 0; padding-top: 24px; }
       }, 220);
     }, { passive: true });
   }
-  /* Subtle live timecode */
-  var tcEl = document.getElementById('live-tc');
-  var frame = 0;
-  if (tcEl && !rm) {
-    setInterval(function () {
-      frame++;
-      var f = frame % 24;
-      var s = Math.floor(frame / 24) % 60;
-      var m = Math.floor(frame / 1440) % 60;
-      var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-      tcEl.textContent = '00:' + pad(m) + ':' + pad(s) + ':' + pad(f) + ' · HYD → DEL';
-    }, 1000 / 24);
-  }
-
   /* Marquee toggle */
   var mStrip = document.querySelector('.motion-strip');
   var mBtn = document.querySelector('.motion-toggle');
