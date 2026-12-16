@@ -654,11 +654,6 @@ section > div { min-width: 0; }
 
 .vid:hover { border-color: var(--ink); transform: translateY(-2px); }
 
-.vid.featured-reel {
-  order: -1;
-  grid-column: 1 / -1;
-}
-
 .vid video, .vid iframe, .vid .still {
   display: block;
   width: 100%;
@@ -895,18 +890,6 @@ footer {
   .about { grid-template-columns: 1fr; }
   .me { max-width: 190px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .vid.featured-reel { grid-column: auto; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-  }
-  .rv { opacity: 1; translate: none; }
-  .motion-track span:nth-child(n+2) { display: none; }
-  .motion-track { width: auto; flex-wrap: wrap; white-space: normal; }
 }
 
 
@@ -1060,18 +1043,22 @@ footer { border-top: 0; padding-top: 24px; }
   position: absolute;
   left: 0;
   top: 0;
-  width: 5px;
-  height: 5px;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #75C8F0;
-  box-shadow: 0 0 8px rgba(87, 174, 235, .22);
+  box-shadow: 0 0 12px rgba(87, 174, 235, .34);
   opacity: 0;
   will-change: left, top, opacity;
-  transition: left 110ms ease-out, top 110ms ease-out, opacity 220ms ease;
+  transition: left 145ms ease-out, top 145ms ease-out, opacity 380ms ease;
 }
-.cursor-trail-dot:nth-child(2) { width: 4px; height: 4px; }
-.cursor-trail-dot:nth-child(3) { width: 3px; height: 3px; }
-.cursor-trail-dot:nth-child(4) { width: 2px; height: 2px; }
+.cursor-trail-dot:nth-child(2) { width: 6px; height: 6px; }
+.cursor-trail-dot:nth-child(3) { width: 5px; height: 5px; }
+.cursor-trail-dot:nth-child(4) { width: 4px; height: 4px; }
+.cursor-trail-dot:nth-child(5) { width: 3.5px; height: 3.5px; }
+.cursor-trail-dot:nth-child(6) { width: 3px; height: 3px; }
+.cursor-trail-dot:nth-child(7) { width: 2px; height: 2px; }
 @media (max-width: 900px) {
   section { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
   .about { grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
@@ -1082,15 +1069,12 @@ footer { border-top: 0; padding-top: 24px; }
   .about { grid-template-columns: 1fr; }
 }
 @media (hover: none), (pointer: coarse) { .cursor-trail { display: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .cursor-trail-dot { transition-duration: 110ms, 220ms !important; }
-}
 </style>
 </head>
 <body>
 <div class="grid-backdrop" aria-hidden="true"></div>
 <div class="bar" aria-hidden="true"></div>
-<div class="cursor-trail" aria-hidden="true"><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i></div>
+<div class="cursor-trail" aria-hidden="true"><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i><i class="cursor-trail-dot"></i></div>
 
 <main>
 <nav class="top" aria-label="Primary navigation">
@@ -1345,7 +1329,6 @@ footer { border-top: 0; padding-top: 24px; }
 
 <script>
 (function () {
-  var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var trailDots = document.querySelectorAll('.cursor-trail-dot');
   var trailHistory = [], lastTrailMove = 0, trailHideTimer = null;
   if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && trailDots.length) {
@@ -1360,12 +1343,12 @@ footer { border-top: 0; padding-top: 24px; }
         var point = trailHistory[Math.min((i + 1) * 2, trailHistory.length - 1)];
         trailDots[i].style.left = point.x + 'px';
         trailDots[i].style.top = point.y + 'px';
-        trailDots[i].style.opacity = String(.24 - i * .045);
+        trailDots[i].style.opacity = String(.42 - i * .048);
       }
       clearTimeout(trailHideTimer);
       trailHideTimer = setTimeout(function () {
         for (var j = 0; j < trailDots.length; j++) trailDots[j].style.opacity = '0';
-      }, 220);
+      }, 560);
     }, { passive: true });
   }
   /* Marquee toggle */
@@ -1414,11 +1397,9 @@ footer { border-top: 0; padding-top: 24px; }
     var y = window.scrollY || 0;
     var H = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (H > 0 ? Math.min(1, y / H) : 0) + ')';
-    if (!rm) {
-      var hh = hero ? hero.offsetHeight : 500;
-      var p = Math.min(1, y / hh);
-      words.forEach(function (w, i) { w.style.setProperty('--sx', ((i % 2 ? -1 : 1) * p * 36) + 'px'); });
-    }
+    var hh = hero ? hero.offsetHeight : 500;
+    var p = Math.min(1, y / hh);
+    words.forEach(function (w, i) { w.style.setProperty('--sx', ((i % 2 ? -1 : 1) * p * 36) + 'px'); });
   }
   window.addEventListener('scroll', function () {
     if (!tick) { tick = true; requestAnimationFrame(updScroll); }
@@ -1426,7 +1407,7 @@ footer { border-top: 0; padding-top: 24px; }
   updScroll();
 
   /* Minimal scroll reveal */
-  if (!rm && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
